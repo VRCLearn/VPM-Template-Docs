@@ -45,7 +45,7 @@
 | `localizations` | 对象 | VRCLearn 扩展。按语言地区覆盖显示名和简介。 |
 | `documentationUrl` | 网址 | 文档链接，默认指向仓库 README。 |
 | `changelogUrl` | 网址 | 更新日志链接，默认指向该版本的 GitHub Release。 |
-| `licensesUrl` | 网址 | 许可链接。打包的 `LICENSE` 与仓库根目录文件一致时，默认指向该标签的根目录许可文件。注意复数拼写。 |
+| `licensesUrl` | 网址 | 许可链接。打包的 `LICENSE` 与仓库根目录文件一致时，默认指向该标签的根目录许可文件。注意复数拼写。 否则，若包内 README.md 与根目录文件一致且含有 `## License` 标题，则链接到对应标签下的该章节。 |
 
 ### 自动生成项
 

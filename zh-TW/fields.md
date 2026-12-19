@@ -45,7 +45,7 @@
 | `localizations` | 物件 | VRCLearn 擴充。按語言地區覆蓋顯示名稱和簡介。 |
 | `documentationUrl` | 網址 | 文件連結，預設指向存放庫 README。 |
 | `changelogUrl` | 網址 | 變更紀錄連結，預設指向該版本的 GitHub Release。 |
-| `licensesUrl` | 網址 | 授權連結。封裝的 `LICENSE` 與存放庫根目錄檔案一致時，預設指向該標籤的根目錄授權檔案。注意複數拼寫。 |
+| `licensesUrl` | 網址 | 授權連結。封裝的 `LICENSE` 與存放庫根目錄檔案一致時，預設指向該標籤的根目錄授權檔案。注意複數拼寫。 否則，若套件內的 README.md 與根目錄檔案一致且含有 `## License` 標題，則連結至對應標籤下的該章節。 |
 
 ### 自動產生項
 

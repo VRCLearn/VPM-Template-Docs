@@ -45,7 +45,7 @@ Unity で `.unitypackage` を手動インポートする場合の既定のパス
 | `localizations` | オブジェクト | VRCLearn 拡張。言語と地域ごとに表示名と説明を上書きします。 |
 | `documentationUrl` | URL | ドキュメントの URL。既定はリポジトリの README。 |
 | `changelogUrl` | URL | 変更履歴。既定は該当バージョンの GitHub Release。 |
-| `licensesUrl` | URL | ライセンスへのリンク。同梱の `LICENSE` がルートのものと一致すれば、既定で当該タグのファイルを参照します。 |
+| `licensesUrl` | URL | ライセンスへのリンク。同梱の `LICENSE` がルートのものと一致すれば、既定で当該タグのファイルを参照します。 それ以外の場合、同梱の README.md がルートのものと一致し、`## License` 見出しがあれば、該当タグのその節にリンクします。 |
 
 ### 自動生成される項目
 

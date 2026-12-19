@@ -45,7 +45,7 @@ Unity에서 `.unitypackage` 파일을 수동으로 가져올 때 기본 경로�
 | `localizations` | 객체 | VRCLearn 확장입니다. 언어 및 지역별 표시 이름과 설명을 지정합니다. |
 | `documentationUrl` | URL | 문서 URL입니다. 기본값은 저장소 README입니다. |
 | `changelogUrl` | URL | 변경 기록입니다. 기본값은 해당 버전의 GitHub Release입니다. |
-| `licensesUrl` | URL | 라이선스 링크입니다. 포함한 `LICENSE`가 루트 파일과 같으면 해당 태그의 파일을 기본으로 사용합니다. |
+| `licensesUrl` | URL | 라이선스 링크입니다. 포함한 `LICENSE`가 루트 파일과 같으면 해당 태그의 파일을 기본으로 사용합니다. 그 외에는 패키지의 README.md가 루트 파일과 일치하고 `## License` 제목이 있으면 해당 태그의 그 섹션으로 연결합니다. |
 
 ### 자동 생성 항목
 

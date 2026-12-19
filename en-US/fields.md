@@ -53,7 +53,7 @@ When you manually import a `.unitypackage` file into Unity, the default path is 
 | `localizations` | object | VRCLearn extension. Override `displayName` and/or `description` per locale. |
 | `documentationUrl` | URL string | Documentation link. Defaults to the repository README. |
 | `changelogUrl` | URL string | Release notes link. Defaults to the version's GitHub Release. |
-| `licensesUrl` | URL string | License link. Defaults to the tagged root `LICENSE` when that file matches the packaged `LICENSE`. Note the plural spelling. |
+| `licensesUrl` | URL string | License link. Defaults to the tagged root `LICENSE` when that file matches the packaged `LICENSE`. Note the plural spelling. Otherwise, if the packaged README.md matches the root copy and contains a `## License` heading, the link points to that section in the tagged README. |
 
 ### Generated package fields
 
