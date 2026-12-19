@@ -94,13 +94,12 @@ Add a `description`, [translations](vpm-localization.md) and an optional `infoLi
 
 A catalog can contain just one package repository. In the [package template](package.md), use a complete root `source.json` to customize the site and list your own repository in `githubRepos`. For an existing site, keep its ID and URL. A file containing only appearance settings is incomplete.
 
-Set optional `theme.color` to a six-digit hex color and `theme.variant` to a Material color scheme. The build generates both light and dark Material 3 colors from the same seed. With no customization, the site uses the defaults of `#6CB6FF` and `vibrant`.
+In `source.json`, omit `theme` or use `{}` to keep the site defaults of `#6CB6FF` and `vibrant`. To customize the light and dark palettes, set `theme.color`. The scheme defaults to `tonal-spot`. Setting `theme.variant` alone fails the build.
 
 ```json
 {
     "theme": {
-        "color": "#5F8A62",
-        "variant": "tonal-spot"
+        "color": "#5F8A62"
     }
 }
 ```

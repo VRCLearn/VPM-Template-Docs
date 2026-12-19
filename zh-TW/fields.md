@@ -113,9 +113,9 @@
 | `bannerDarkUrl` | 字串 | 深色橫幅，相依套件預設橫幅。 |
 | `faviconUrl` | 字串 | 預設網站圖示。 |
 | `faviconDarkUrl` | 字串 | 深色網站圖示，相依套件預設圖示。 |
-| `theme` | 物件 | Material 3 深淺主題設定。 |
-| `theme.color` | 字串 | 六位十六進位種子色，預設 `#6CB6FF`。 |
-| `theme.variant` | 字串 | 配色方案，預設 `vibrant`。詳見[網站外觀](listing.md#外觀)。 |
+| `theme` | 物件 | Material 3 深淺主題設定。 省略或填入 `{}` 時使用 `#6CB6FF` 和 `vibrant`。 |
+| `theme.color` | 字串 | 主題物件非空時必填。使用六位十六進位種子色（`#RRGGBB`）。 |
+| `theme.variant` | 字串 | 配色方案，預設 `tonal-spot`。詳見[網站外觀](listing.md#外觀)。 |
 
 ### 翻譯覆蓋
 

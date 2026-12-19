@@ -58,13 +58,12 @@
 
 ## 外観
 
-次のフィールドを `source.json` に追加します。既定値は `#6CB6FF` と `vibrant` です。同じシードカラーからライトとダークの両方を生成します。
+`source.json` で `theme` を省略するか `{}` にすると、`#6CB6FF` と `vibrant` が使われます。ライトとダークの配色を変更するには `theme.color` を指定します。配色の既定値は `tonal-spot` です。`theme.variant` だけを指定するとビルドに失敗します。
 
 ```json
 {
     "theme": {
-        "color": "#5F8A62",
-        "variant": "tonal-spot"
+        "color": "#5F8A62"
     }
 }
 ```

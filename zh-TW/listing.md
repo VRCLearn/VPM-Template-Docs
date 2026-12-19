@@ -60,13 +60,12 @@
 
 ## 外觀
 
-將以下欄位合並進 `source.json`。預設使用 `#6CB6FF` 和 `vibrant`。同一個種子色產生深淺兩套顏色。
+在 `source.json` 中省略 `theme` 或填入 `{}` 時，網站使用 `#6CB6FF` 和 `vibrant`。設定 `theme.color` 後，預設採用調性點綴（`tonal-spot`）產生深淺兩套顏色。只填寫 `theme.variant` 會使建置失敗。
 
 ```json
 {
     "theme": {
-        "color": "#5F8A62",
-        "variant": "tonal-spot"
+        "color": "#5F8A62"
     }
 }
 ```

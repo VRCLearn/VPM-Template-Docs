@@ -113,9 +113,9 @@ Unity で `.unitypackage` を手動インポートする場合の既定のパス
 | `bannerDarkUrl` | 文字列 | ダーク用バナー。`bannerUrl` が必要です。 |
 | `faviconUrl` | 文字列 | 既定のサイトアイコン。 |
 | `faviconDarkUrl` | 文字列 | ダーク用アイコン。`faviconUrl` が必要です。 |
-| `theme` | オブジェクト | Material 3 のライト・ダークテーマ設定。 |
-| `theme.color` | 文字列 | 6 桁の 16 進シードカラー。既定は `#6CB6FF`。 |
-| `theme.variant` | 文字列 | 既定は `vibrant`。[外観](listing.md#外観)を参照してください。 |
+| `theme` | オブジェクト | Material 3 のライト・ダークテーマ設定。 省略時または `{}` の場合は `#6CB6FF` と `vibrant` を使用します。 |
+| `theme.color` | 文字列 | 空でないテーマでは必須です。6 桁の 16 進数（`#RRGGBB`）で指定します。 |
+| `theme.variant` | 文字列 | 既定は `tonal-spot`。[外観](listing.md#外観)を参照してください。 |
 
 ### 翻訳の優先順位
 

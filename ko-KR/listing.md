@@ -58,13 +58,12 @@
 
 ## 디자인
 
-다음 필드를 `source.json`에 추가합니다. 기본값은 `#6CB6FF`와 `vibrant`입니다. 하나의 기준 색상으로 밝은 테마와 어두운 테마를 만듭니다.
+`source.json`에서 `theme`를 생략하거나 `{}`로 두면 `#6CB6FF`와 `vibrant`를 사용합니다. 밝은 테마와 어두운 테마의 색상을 변경하려면 `theme.color`를 지정하세요. 기본 배색은 `tonal-spot`입니다. `theme.variant`만 지정하면 빌드에 실패합니다.
 
 ```json
 {
     "theme": {
-        "color": "#5F8A62",
-        "variant": "tonal-spot"
+        "color": "#5F8A62"
     }
 }
 ```

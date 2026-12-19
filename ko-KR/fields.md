@@ -113,9 +113,9 @@ Unity에서 `.unitypackage` 파일을 수동으로 가져올 때 기본 경로�
 | `bannerDarkUrl` | 문자열 | 어두운 테마 배너입니다. `bannerUrl`이 필요합니다. |
 | `faviconUrl` | 문자열 | 기본 사이트 아이콘입니다. |
 | `faviconDarkUrl` | 문자열 | 어두운 테마 아이콘입니다. `faviconUrl`이 필요합니다. |
-| `theme` | 객체 | Material 3 밝은 테마와 어두운 테마 설정입니다. |
-| `theme.color` | 문자열 | 6자리 16진수 기준 색상입니다. 기본값은 `#6CB6FF`입니다. |
-| `theme.variant` | 문자열 | 기본값은 `vibrant`입니다. [디자인](listing.md#디자인)을 참고하세요. |
+| `theme` | 객체 | Material 3 밝은 테마와 어두운 테마 설정입니다. 생략하거나 `{}`로 두면 `#6CB6FF`와 `vibrant`를 사용합니다. |
+| `theme.color` | 문자열 | 테마 객체가 비어 있지 않으면 필수입니다. 6자리 16진수 색상(`#RRGGBB`)을 입력하세요. |
+| `theme.variant` | 문자열 | 기본값은 `tonal-spot`입니다. [디자인](listing.md#디자인)을 참고하세요. |
 
 ### 번역 적용
 

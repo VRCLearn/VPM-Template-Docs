@@ -113,9 +113,9 @@
 | `bannerDarkUrl` | 字符串 | 深色横幅，依赖默认横幅。 |
 | `faviconUrl` | 字符串 | 默认网站图标。 |
 | `faviconDarkUrl` | 字符串 | 深色网站图标，依赖默认图标。 |
-| `theme` | 对象 | Material 3 深浅主题设置。 |
-| `theme.color` | 字符串 | 六位十六进制种子色，默认 `#6CB6FF`。 |
-| `theme.variant` | 字符串 | 配色方案，默认 `vibrant`。详见[网站外观](listing.md#外观)。 |
+| `theme` | 对象 | Material 3 深浅主题设置。 省略或填写 `{}` 时使用 `#6CB6FF` 和 `vibrant`。 |
+| `theme.color` | 字符串 | 主题对象非空时必填。使用六位十六进制种子色（`#RRGGBB`）。 |
+| `theme.variant` | 字符串 | 配色方案，默认 `tonal-spot`。详见[网站外观](listing.md#外观)。 |
 
 ### 翻译覆盖
 

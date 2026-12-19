@@ -125,9 +125,9 @@ All of these settings are optional. For a header button, include this object in 
 | `bannerDarkUrl` | string | Optional dark banner. Requires `bannerUrl`. |
 | `faviconUrl` | string | Default browser tab icon. |
 | `faviconDarkUrl` | string | Optional dark icon. Requires `faviconUrl`. |
-| `theme` | object | Material 3 color settings for both light and dark modes. |
-| `theme.color` | string | Six-digit hex seed. Defaults to `#6CB6FF`. |
-| `theme.variant` | string | Color scheme. Defaults to `vibrant`. See [supported variants and image formats](listing.md#appearance). |
+| `theme` | object | Material 3 color settings for both light and dark modes. Omit `theme` or use `{}` to keep `#6CB6FF` and `vibrant`. |
+| `theme.color` | string | Required for a nonempty theme. Use a six-digit hex seed (`#RRGGBB`). |
+| `theme.variant` | string | Color scheme. Defaults to `tonal-spot`. See [supported variants and image formats](listing.md#appearance). |
 
 Use paths relative to `source.json`, such as `website/banner.png`, or HTTP(S) image URLs. The default image serves both modes when the dark image is omitted.
 
