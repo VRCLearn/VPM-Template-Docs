@@ -4,16 +4,29 @@
 
 ## 建立專案
 
-1. 打開 [Template-VPM-Package](https://github.com/VRCLearn/Template-VPM-Package)，選擇 **Use this template → Create a new repository**，建立公開存放庫。複製後用 Unity Hub 打開存放庫根目錄。範例使用 Unity 2022.3.22f1。
-2. 在 Unity 選擇 **Tools → VRCLearn → Package Example**，確認可以顯示版本，然後關閉 Unity。
-3. 將 `Packages/com.vrclearn.example` 改名為 `Packages/com.alice.mytool`，將其中 `package.json` 的 `name` 改為 `com.alice.mytool`。發佈後保持這個 ID 穩定。
-4. 對照[欄位參考](fields.md)取代名稱、簡介、作者、公開電子郵件信箱、網址、版本、關鍵字和授權條款。逐項更新或刪除 `localizations`，包括 `en-US`。按需聲明 `vpmDependencies`。
-5. 用自己的指令碼、組件和命名空間取代範例。新專案應由 Unity 為新資源產生獨立的 GUID，提交對應的 `.meta` 檔案。遷入已有套件時保留原資源 GUID。
-6. 重新打開專案，檢查 Console、組件和 `Packages/packages-lock.json`。更新 README、授權條款檔案及 `CHANGELOG.md`，將變更提交到預設分支。
+1. 打開 [Template-VPM-Package](https://github.com/VRCLearn/Template-VPM-Package)，選擇 **Use this template → Create a new repository**，建立公開存放庫。複製後用 Unity Hub 打開存放庫根目錄。範本使用 Unity 2022.3.22f1。
+2. 開啟 **Tools → VRCLearn → Package Maker**。以套件 ID `com.alice.mytool` 和版本 `1.0.0` 為例，填寫顯示名稱、簡介、作者及公開電子郵件地址。發佈後請保持套件 ID 不變。
 
-重新命名套件時，請一併替換 `Packages/.gitignore` 與 `.github/workflows/release-package.yml` 的 `package` 參數中的 `com.vrclearn.example`。前者讓 Git 納入套件原始碼，後者指定要發布的套件。
+### Package Maker
+
+- **Create package** — 建立套件時可選擇 Editor、Runtime 或兩者。勾選 **Generate asmdefs** 可產生組件定義。
+- **Convert assets** — 選擇已匯入的 `Assets/` 子資料夾。工具會連同 `.meta` 移動資源，並分離 Editor 與執行階段內容。已有 `.asmdef` 或 `.asmref` 時請關閉 **Generate asmdefs**。移動後檢查程式碼中的固定路徑與組件參照。
+
+1. 在範本副本中勾選 **Initialize repository**，填寫 `Alice/MyTool` 和主題色（例如 `#6CB6FF`）。若只想建立套件並保留現有儲存庫設定，請取消勾選。
+2. **Review changes** — 核對移動和取代清單。初始化會更新 Git 忽略規則及發佈目標，寫入 `source.json`，重新建立變更紀錄與五種語言的 README 和指南架構。請先儲存需要保留的內容。工具不會備份，操作無法復原。
+3. **Apply changes** — 等 Unity 註冊新套件並編譯成功。按下 **Finish and remove Package Maker** 會永久刪除整個內嵌工具資料夾，包括本機修改。若要保留工具，可在套用前取消勾選 **Remove Package Maker after setup**，或直接關閉結果視窗。
+
+### 手動設定現有套件
+
+略過初始化時，將自己的套件放入 `Packages/com.alice.mytool/`，把套件資訊清單的 `name` 設為 `com.alice.mytool`。保留原有 GUID，工具與自己的套件分開存放。
+
+將範本 `Packages/.gitignore` 的套件規則改為 `!/com.alice.mytool/`，再將 `.github/workflows/release-package.yml` 的 `package` 設為 `Packages/com.alice.mytool`。
 
 省略 `package` 參數時，`Packages/` 下必須剛好有一個候選套件。在 Git 儲存庫中，建置工具會排除已忽略且未追蹤的相依套件。詳見[工作流程參數](workflows.md)。
+
+### 預覽前檢查
+
+無論採用哪種方式，預覽前請核對[套件欄位](fields.md)、相依套件、翻譯、授權及發行說明。手動匯入路徑為 `Assets/<author.name>/<displayName>`，請使用有效的資料夾名稱。檢查 Console，提交套件原始碼、`.meta`、更新後的鎖定檔和儲存庫變更，再推送分支進行預覽。
 
 ## 開發專案的 VPM 相依套件
 

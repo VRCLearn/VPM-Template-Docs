@@ -4,16 +4,29 @@
 
 ## 建立项目
 
-1. 打开 [Template-VPM-Package](https://github.com/VRCLearn/Template-VPM-Package)，选择 **Use this template → Create a new repository**，建立公开仓库。克隆后用 Unity Hub 打开仓库根目录。示例使用 Unity 2022.3.22f1。
-2. 在 Unity 选择 **Tools → VRCLearn → Package Example**，确认可以显示版本，然后关闭 Unity。
-3. 将 `Packages/com.vrclearn.example` 改名为 `Packages/com.alice.mytool`，将其中 `package.json` 的 `name` 改为 `com.alice.mytool`。发布后保持这个 ID 稳定。
-4. 对照[字段参考](fields.md)替换名称、简介、作者、公开邮箱、网址、版本、关键词和许可证。逐项更新或删除 `localizations`，包括 `en-US`。按需声明 `vpmDependencies`。
-5. 用自己的脚本、程序集和命名空间替换示例。新项目应由 Unity 为新资源生成独立的 GUID，提交对应的 `.meta` 文件。迁入已有软件包时保留原资源 GUID。
-6. 重新打开项目，检查 Console、程序集和 `Packages/packages-lock.json`。更新 README、许可证文件及 `CHANGELOG.md`，将更改提交到默认分支。
+1. 打开 [Template-VPM-Package](https://github.com/VRCLearn/Template-VPM-Package)，选择 **Use this template → Create a new repository**，建立公开仓库。克隆后用 Unity Hub 打开仓库根目录。模板使用 Unity 2022.3.22f1。
+2. 打开 **Tools → VRCLearn → Package Maker**。以包 ID `com.alice.mytool` 和版本 `1.0.0` 为例，填写显示名称、简介、作者和公开邮箱。发布后保持包 ID 不变。
 
-重命名软件包时，请同时替换 `Packages/.gitignore` 和 `.github/workflows/release-package.yml` 的 `package` 参数中的 `com.vrclearn.example`。前者让 Git 收录包源码，后者指定要发布的包。
+### Package Maker
+
+- **Create package** — 新建包时可选择 Editor、Runtime 或两者。勾选 **Generate asmdefs** 可生成程序集定义。
+- **Convert assets** — 选择已导入的 `Assets/` 子目录。工具会连同 `.meta` 移动资源，并分离 Editor 和运行时内容。已有 `.asmdef` 或 `.asmref` 时请关闭 **Generate asmdefs**。移动后检查硬编码路径和程序集引用。
+
+1. 在模板副本中勾选 **Initialize repository**，填写 `Alice/MyTool` 和主题色（如 `#6CB6FF`）。只想生成包、保留现有仓库配置时请取消勾选。
+2. **Review changes** — 核对移动和替换清单。初始化会更新 Git 忽略规则和发布目标，写入 `source.json`，重建更新日志及五语 README 和指南骨架。请先保存需要保留的内容。工具不创建备份，操作无法撤销。
+3. **Apply changes** — 等待 Unity 注册新包并编译通过。点击 **Finish and remove Package Maker** 会永久删除整个内嵌工具目录，包括本地修改。要保留工具，可在应用前取消勾选 **Remove Package Maker after setup**，或直接关闭结果窗口。
+
+### 手动配置已有软件包
+
+跳过初始化时，将自己的包放入 `Packages/com.alice.mytool/`，把包清单的 `name` 设为 `com.alice.mytool`。保留原有 GUID，工具目录与自己的包分开存放。
+
+将模板 `Packages/.gitignore` 中的包规则改为 `!/com.alice.mytool/`，再将 `.github/workflows/release-package.yml` 的 `package` 设为 `Packages/com.alice.mytool`。
 
 省略 `package` 参数时，`Packages/` 下必须恰好有一个候选包。在 Git 仓库中，构建器会排除被忽略且未跟踪的依赖。详见[工作流参数](workflows.md)。
+
+### 预览前检查
+
+无论采用哪种方式，预览前都要核对[包清单字段](fields.md)、依赖、翻译、许可证和发布说明。手动导入路径为 `Assets/<author.name>/<displayName>`，请使用有效的目录名。检查 Console，提交包源码、`.meta`、更新后的锁文件和仓库改动，再推送分支进行预览。
 
 ## 开发工程的 VPM 依赖
 

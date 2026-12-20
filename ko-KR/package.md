@@ -4,16 +4,29 @@
 
 ## 프로젝트 준비
 
-1. [Template-VPM-Package](https://github.com/VRCLearn/Template-VPM-Package)에서 **Use this template → Create a new repository**를 선택해 공개 저장소를 만듭니다. 복제한 뒤 Unity Hub에서 저장소 루트를 엽니다. 예제는 Unity 2022.3.22f1을 사용합니다.
-2. **Tools → VRCLearn → Package Example**에서 Unity 버전을 확인하고 에디터를 닫습니다.
-3. `Packages/com.vrclearn.example`을 `Packages/com.alice.mytool`로 바꾸고 그 안의 `package.json`에서 `name`을 `com.alice.mytool`로 지정합니다. 배포 후에는 ID를 유지하세요.
-4. [필드 참조](fields.md)에 따라 표시 이름, 설명, 작성자, 공개 이메일, URL, 버전, 키워드, 라이선스를 수정합니다. `en-US`를 포함한 `localizations`도 수정하거나 제거합니다. 필요하면 `vpmDependencies`를 설정하세요.
-5. 예제 스크립트, 어셈블리, 네임스페이스를 교체합니다. 새 에셋은 Unity에서 새 GUID를 생성하고 `.meta`도 커밋합니다. 기존 패키지를 이전할 때는 원래 GUID를 유지합니다.
-6. 다시 열어 Console, 어셈블리, `Packages/packages-lock.json`을 확인합니다. README, 라이선스, `CHANGELOG.md`를 수정하고 기본 브랜치에 커밋합니다.
+1. [Template-VPM-Package](https://github.com/VRCLearn/Template-VPM-Package)에서 **Use this template → Create a new repository**를 선택해 공개 저장소를 만듭니다. 복제한 뒤 Unity Hub에서 저장소 루트를 엽니다. 템플릿은 Unity 2022.3.22f1을 사용합니다.
+2. **Tools → VRCLearn → Package Maker** 를 엽니다. 예시로 패키지 ID는 `com.alice.mytool`, 버전은 `1.0.0`을 사용합니다. 표시 이름, 설명, 작성자, 공개 이메일을 입력합니다. 배포 후에는 ID를 유지하세요.
 
-패키지 이름을 변경하면 `Packages/.gitignore`와 `.github/workflows/release-package.yml`의 `package` 입력에 있는 `com.vrclearn.example`도 바꾸세요. 전자는 Git에 포함할 소스를, 후자는 배포할 패키지를 지정합니다.
+### Package Maker
+
+- **Create package** — 새 패키지에 Editor와 Runtime 중 하나 또는 둘 다 선택합니다. **Generate asmdefs** 를 켜면 어셈블리 정의가 생성됩니다.
+- **Convert assets** — 이미 가져온 `Assets/` 하위 폴더를 선택합니다. 도구는 에셋을 `.meta`와 함께 이동하고 Editor와 런타임 콘텐츠를 분리합니다. `.asmdef` 또는 `.asmref`가 있으면 **Generate asmdefs** 를 끕니다. 이동 후 고정 경로와 어셈블리 참조를 확인하세요.
+
+1. 템플릿 사본에서 **Initialize repository** 를 켜고 `Alice/MyTool`과 테마 색상(예시 `#6CB6FF`)을 입력합니다. 저장소 설정을 유지하고 패키지만 만들려면 이 옵션을 끕니다.
+2. **Review changes** — 이동 및 덮어쓰기 목록을 검토합니다. 초기화하면 Git 제외 규칙과 배포 대상이 바뀌고 `source.json`, 변경 기록 및 5개 언어의 README와 가이드 초안이 작성됩니다. 백업과 실행 취소를 지원하지 않으므로 필요한 내용은 먼저 저장하세요.
+3. **Apply changes** — Unity에서 새 패키지를 등록하고 컴파일을 마칠 때까지 기다립니다. **Finish and remove Package Maker** 를 누르면 로컬 변경 사항을 포함한 도구 폴더 전체가 영구 삭제됩니다. 유지하려면 적용 전에 **Remove Package Maker after setup** 을 끄거나 결과 창을 닫으세요.
+
+### 기존 패키지 수동 설정
+
+초기화를 건너뛴 경우 도구와 별도로 `Packages/com.alice.mytool/`에 패키지를 두고 매니페스트의 `name`을 `com.alice.mytool`로 지정합니다. 기존 GUID는 유지하세요.
+
+템플릿의 `Packages/.gitignore` 규칙을 `!/com.alice.mytool/`로 바꾸고 `.github/workflows/release-package.yml`의 `package`를 `Packages/com.alice.mytool`로 설정합니다.
 
 `package`를 생략하면 `Packages/` 아래에 후보가 하나만 있어야 합니다. Git 저장소에서는 무시 규칙에 해당하는 미추적 의존성 패키지를 제외합니다. [워크플로 입력](workflows.md)을 참고하세요.
+
+### 미리 보기 전 확인
+
+두 방법 모두 미리 보기 전에 [매니페스트 필드](fields.md), 의존성, 번역, 라이선스와 릴리스 노트를 확인합니다. 수동 설치 경로인 `Assets/<author.name>/<displayName>`에는 유효한 폴더 이름을 사용하세요. Console을 확인하고 소스, `.meta`, 갱신한 잠금 파일과 저장소 변경 사항을 커밋한 후 브랜치를 푸시합니다.
 
 ## 개발 프로젝트의 VPM 의존성
 

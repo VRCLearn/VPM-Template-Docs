@@ -6,20 +6,33 @@ See the [package and catalog field reference](fields.md) for required values, VR
 
 ## 1. Make the package yours
 
-1. Select **Use this template → Create a new repository**. Clone your new repository and add its root to Unity Hub. The sample targets Unity 2022.3.22f1.
-2. In Unity, open **Tools → VRCLearn → Package Example** to confirm the sample compiled. Close Unity before changing the package identity.
-3. For a project such as `Alice/MyTool`, rename `Packages/com.vrclearn.example` to `Packages/com.alice.mytool`. Set `name` in that folder's `package.json` to `com.alice.mytool`. Choose a unique lowercase reverse-domain ID and keep it stable across releases.
-4. Replace the example display name, version, description, author, email, `author.url`, keywords and license with your own. Update or remove `package.json`’s [`localizations`](fields.md#translations), including `en-US`. Otherwise the website can still show the sample name after you change `displayName`. Set `vpmDependencies` for any required VPM packages. The builder derives the ZIP URL and checksum. Leave `zipSHA256` out of the package manifest. Manual imports use `Assets/<author.name>/<displayName>`. Each name must be a single valid folder name. Spaces inside names are preserved.
-5. Replace the sample editor assembly and script with your own assets, assembly name and namespace. New projects should use fresh Unity asset GUIDs to avoid colliding with other copies of the template. Create your new assets in Unity and commit their generated `.meta` files. Preserve existing GUIDs if bringing an existing package.
-6. Reopen the project and commit your work, including the updated package lock. Update the README links and the license files that accompany your package. Replace the sample changelog entry with your actual release notes.
+1. Select **Use this template → Create a new repository**. Clone your new repository and add its root to Unity Hub. The template targets Unity 2022.3.22f1.
+2. Open **Tools → VRCLearn → Package Maker**. For this example, use package ID `com.alice.mytool` and version `1.0.0`. Enter a display name, description, author and public email. Keep the ID stable after release.
 
-When you rename the package, replace `com.vrclearn.example` in `Packages/.gitignore` and in the `package` input of `.github/workflows/release-package.yml`. The first rule keeps your sources under version control. The second selects the package to publish.
+### Package Maker
+
+- **Create package** — Start a new package with Editor, Runtime or both. Enable **Generate asmdefs** to create assembly definitions.
+- **Convert assets** — Select an imported folder under `Assets/`. The tool moves the folder and its `.meta` files, separating Editor content from runtime assets. Disable **Generate asmdefs** if the folder contains an `.asmdef` or `.asmref`. Check hardcoded paths and assembly references after the move.
+
+1. In your template copy, enable **Initialize repository**. Enter `Alice/MyTool` and a theme color such as `#6CB6FF`. Leave this option off to create only the package, without changing repository settings.
+2. **Review changes** — Check the proposed moves and replacements. Initialization updates Git rules and the release target, writes `source.json` and replaces the changelog, README and guide in the template with a new changelog and five sets of starter documents. Save any work you need first. There is no backup or Undo.
+3. **Apply changes** — Wait for Unity to register the new package and compile successfully. **Finish and remove Package Maker** permanently deletes the entire embedded tool folder, including local edits. To keep it, clear **Remove Package Maker after setup** before applying or close the result window.
+
+### Manual setup for an existing package
+
+If you skipped initialization, put your package in `Packages/com.alice.mytool/` and set its manifest’s `name` to `com.alice.mytool`. Keep existing GUIDs. Create your own package separately from the tool.
+
+In the template, change the package rule in `Packages/.gitignore` to `!/com.alice.mytool/` and set `package` in `.github/workflows/release-package.yml` to `Packages/com.alice.mytool`.
 
 Without an explicit `package` path, the builder requires exactly one candidate under `Packages/`. In a Git checkout it skips ignored, untracked dependencies. See [workflow inputs](workflows.md).
 
+### Before previewing
+
+Before previewing either setup, review [manifest fields](fields.md), dependencies, translations, licenses and release notes. Manual imports use `Assets/<author.name>/<displayName>`. Use valid folder names. Check the Console and commit the package, its `.meta` files, the updated lock file and repository changes. Push your branch for the preview.
+
 For package releases without a website, omit the root `source.json` and skip Pages setup. The site workflow reports a skip and leaves any previously deployed site online.
 
-For a website, edit the root `source.json` before publishing. Set a unique catalog ID, its name, author, description and public index URL. Replace the example repository in `githubRepos` with your own, such as `["Alice/MyTool"]`. Update or remove the sample catalog translations and artwork. Set [`infoLink.url` and `infoLink.text`](fields.md#website-and-links) to point the header button to your project, or remove the entire `infoLink` object. Changing `githubRepos` leaves this button unchanged. Every catalog uses this file, even when it lists just one package. When your repository is the only source, until the first public release, the workflow checks the configuration and skips deployment. The first release triggers another build.
+For a website, review the root `source.json` before publishing. Set a unique catalog ID, its name, author, description and public index URL. Check that `githubRepos` contains your repository, such as `["Alice/MyTool"]`. Update or remove the sample catalog translations and artwork. Set [`infoLink.url` and `infoLink.text`](fields.md#website-and-links) to point the header button to your project, or remove the entire `infoLink` object. Changing `githubRepos` leaves this button unchanged. Every catalog uses this file, even when it lists just one package. When your repository is the only source, until the first public release, the workflow checks the configuration and skips deployment. The first release triggers another build.
 
 ## VPM project dependencies
 

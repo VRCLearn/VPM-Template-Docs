@@ -4,16 +4,29 @@
 
 ## プロジェクトの準備
 
-1. [Template-VPM-Package](https://github.com/VRCLearn/Template-VPM-Package) で **Use this template → Create a new repository** を選び、公開リポジトリを作成します。クローンして Unity Hub でルートを開きます。サンプルの Unity バージョンは 2022.3.22f1 です。
-2. **Tools → VRCLearn → Package Example** でバージョンを確認し、Unity を閉じます。
-3. `Packages/com.vrclearn.example` を `Packages/com.alice.mytool` に変更し、中の `package.json` の `name` も `com.alice.mytool` にします。公開後は ID を維持します。
-4. [フィールド一覧](fields.md)に沿って表示名、説明、作者、公開用メールアドレス、URL、バージョン、キーワード、ライセンスを変更します。`en-US` を含む `localizations` も更新または削除し、必要なら `vpmDependencies` を指定します。
-5. スクリプト、アセンブリ、名前空間を自分のものに置き換えます。新しいアセットは Unity で GUID を生成し、`.meta` もコミットします。既存のパッケージを移行する場合は元の GUID を維持します。
-6. 再度開いて Console、アセンブリ、`Packages/packages-lock.json` を確認します。README、ライセンス、`CHANGELOG.md` を更新し、既定のブランチにコミットします。
+1. [Template-VPM-Package](https://github.com/VRCLearn/Template-VPM-Package) で **Use this template → Create a new repository** を選び、公開リポジトリを作成します。クローンして Unity Hub でルートを開きます。テンプレートの Unity バージョンは 2022.3.22f1 です。
+2. **Tools → VRCLearn → Package Maker** を開きます。ここではパッケージ ID を `com.alice.mytool`、バージョンを `1.0.0` とし、表示名、説明、作者、公開用メールアドレスを入力します。公開後は ID を変更しないでください。
 
-パッケージ名を変えたら、`Packages/.gitignore` と `.github/workflows/release-package.yml` の `package` にある `com.vrclearn.example` も置き換えます。前者は Git に含めるソース、後者は公開するパッケージを指定します。
+### Package Maker
+
+- **Create package** — 新規作成では Editor と Runtime の一方または両方を選びます。**Generate asmdefs** を有効にするとアセンブリ定義を生成します。
+- **Convert assets** — インポート済みの `Assets/` 配下のフォルダーを選びます。ツールは `.meta` と一緒にアセットを移動し、Editor 用とランタイム用に分けます。`.asmdef` や `.asmref` がある場合は **Generate asmdefs** をオフにします。移動後に固定パスとアセンブリ参照を確認してください。
+
+1. テンプレートのコピーで **Initialize repository** を有効にし、`Alice/MyTool` とテーマカラー（例 `#6CB6FF`）を入力します。リポジトリ設定を変えずパッケージだけを作る場合はオフにします。
+2. **Review changes** — 移動と上書きの一覧を確認します。初期化すると Git の除外設定と公開対象が変わり、`source.json`、変更履歴、5 言語の README とガイドのひな形が書き込まれます。バックアップも取り消し機能もないため、必要な内容は先に保存してください。
+3. **Apply changes** — Unity が新しいパッケージを登録し、コンパイルが成功するまで待ちます。**Finish and remove Package Maker** を押すと、ローカルの変更も含めツールのフォルダー全体が削除されます。残す場合は適用前に **Remove Package Maker after setup** をオフにするか、結果画面を閉じます。
+
+### 既存パッケージを手動で設定する
+
+初期化を省く場合はツールとは別に `Packages/com.alice.mytool/` を用意し、マニフェストの `name` を `com.alice.mytool` にします。既存の GUID は維持してください。
+
+テンプレートの `Packages/.gitignore` の対象を `!/com.alice.mytool/` に変更し、`.github/workflows/release-package.yml` の `package` を `Packages/com.alice.mytool` に設定します。
 
 `package` を省略する場合、`Packages/` 内の候補は 1 つに限ります。Git リポジトリでは無視対象の未追跡の依存パッケージを除外します。[ワークフロー](workflows.md)も参照してください。
+
+### プレビュー前の確認
+
+どちらの方法でも、プレビュー前に[マニフェストの項目](fields.md)、依存関係、翻訳、ライセンス、リリースノートを確認します。手動インポート先の `Assets/<author.name>/<displayName>` には有効なフォルダー名を使います。Console を確認し、ソース、`.meta`、更新したロックファイルと設定をコミットしてブランチをプッシュします。
 
 ## 開発プロジェクトの VPM 依存関係
 
