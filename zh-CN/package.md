@@ -13,7 +13,7 @@
 - **Convert assets** — 选择已导入的 `Assets/` 子目录。工具会连同 `.meta` 移动资源，并分离 Editor 和运行时内容。已有 `.asmdef` 或 `.asmref` 时请关闭 **Generate asmdefs**。移动后检查硬编码路径和程序集引用。
 
 1. 在模板副本中勾选 **Initialize repository**，填写 `Alice/MyTool` 和主题色（如 `#6CB6FF`）。只想生成包、保留现有仓库配置时请取消勾选。
-2. Package Maker 1.0.0 的 **Theme scheme** 提供 **Tonal Spot**（调性点缀，默认）和 **Vibrant**（鲜艳）。初始化后，可编辑 `source.json` 的 `theme.variant`，从[网站支持的 9 种配色方案](fields.md#theme-variants)中任选一种。
+2. 在 **Theme scheme** 中选择配色方案，共 9 种，默认使用 **Tonal Spot**（调性点缀）。参见[完整方案列表](fields.md#theme-variants)。
 3. **Review changes** — 核对移动和替换清单。初始化会更新 Git 忽略规则和发布目标，写入 `source.json`，重建更新日志及五语 README 和指南骨架。请先保存需要保留的内容。工具不创建备份，操作无法撤销。
 4. **Apply changes** — 等待 Unity 注册新包并编译通过。点击 **Finish and remove Package Maker** 会永久删除整个内嵌工具目录，包括本地修改。要保留工具，可在应用前取消勾选 **Remove Package Maker after setup**，或直接关闭结果窗口。
 

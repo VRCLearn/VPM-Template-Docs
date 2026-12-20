@@ -125,7 +125,7 @@ VPM 构建器接受以下 9 个 `theme.variant` 值。
 
 `tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
 
-Package Maker 1.0.0 默认写入 `tonal-spot`，选择 Vibrant 时写入 `vibrant`。要使用其他方案，可修改 `source.json` 的 `theme` 对象。下例为网站启用 `expressive`，已有的 README 按钮 SVG 不会自动更新。
+Package Maker 将所选方案写入 `theme.variant`，并用同一方案生成 README 按钮。默认值为 `tonal-spot`。下例选择 **Expressive**。之后单独修改 `source.json` 只会改变网站配色，已有的按钮 SVG 不会自动更新。
 
 ```json
 {

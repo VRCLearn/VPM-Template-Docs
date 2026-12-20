@@ -125,7 +125,7 @@ VPM ビルダーの `theme.variant` には次の 9 種類を指定できます�
 
 `tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
 
-Package Maker 1.0.0 は既定で `tonal-spot`、Vibrant を選ぶと `vibrant` を書き込みます。他の配色を使うには `source.json` の `theme` を編集します。次の例ではサイトに `expressive` を適用します。既存の README のボタン SVG は変わりません。
+Package Maker は選んだ配色を `theme.variant` に保存し、README のボタンにも適用します。既定は `tonal-spot` です。次の例では **Expressive** を選んでいます。後から `source.json` を編集しても、既存の SVG は更新されません。
 
 ```json
 {

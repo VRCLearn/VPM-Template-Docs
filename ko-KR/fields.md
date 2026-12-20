@@ -125,7 +125,7 @@ VPM 빌더의 `theme.variant`에는 다음 9가지 값을 사용할 수 있습�
 
 `tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
 
-Package Maker 1.0.0은 기본적으로 `tonal-spot`을 기록하고 Vibrant를 선택하면 `vibrant`를 기록합니다. 다른 색 구성표를 사용하려면 `source.json`의 `theme`를 편집하세요. 아래 예시는 사이트에 `expressive`를 적용합니다. 기존 README 버튼 SVG는 변경되지 않습니다.
+Package Maker는 선택한 색 구성표를 `theme.variant`에 저장하고 README 버튼에도 적용합니다. 기본값은 `tonal-spot`입니다. 아래 예시는 **Expressive** 를 선택한 경우입니다. 나중에 `source.json`을 변경해도 기존 SVG는 자동으로 갱신되지 않습니다.
 
 ```json
 {

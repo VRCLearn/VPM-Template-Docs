@@ -139,7 +139,7 @@ The VPM builder accepts nine values for `theme.variant`.
 
 `tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
 
-Package Maker 1.0.0 writes `tonal-spot` by default or `vibrant` when selected. To use another scheme, edit the `theme` object in `source.json`. For example, this setting applies `expressive` to the site. It leaves existing README button SVGs unchanged.
+Package Maker writes your selection to `theme.variant` and uses the same scheme for the README buttons. The default is `tonal-spot`. The example below selects **Expressive**. Editing `source.json` later changes the site but leaves existing SVGs unchanged.
 
 ```json
 {

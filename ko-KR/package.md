@@ -13,7 +13,7 @@
 - **Convert assets** — 이미 가져온 `Assets/` 하위 폴더를 선택합니다. 도구는 에셋을 `.meta`와 함께 이동하고 Editor와 런타임 콘텐츠를 분리합니다. `.asmdef` 또는 `.asmref`가 있으면 **Generate asmdefs** 를 끕니다. 이동 후 고정 경로와 어셈블리 참조를 확인하세요.
 
 1. 템플릿 사본에서 **Initialize repository** 를 켜고 `Alice/MyTool`과 테마 색상(예시 `#6CB6FF`)을 입력합니다. 저장소 설정을 유지하고 패키지만 만들려면 이 옵션을 끕니다.
-2. Package Maker 1.0.0의 **Theme scheme** 에서 **Tonal Spot**(기본값) 또는 **Vibrant** 를 선택합니다. 초기화 후 `source.json`의 `theme.variant`를 수정하면 [사이트 색 구성표 9가지](fields.md#theme-variants) 중 원하는 것을 사용할 수 있습니다.
+2. **Theme scheme** 에서 9가지 색 구성표 중 하나를 선택하세요. 기본값은 **Tonal Spot** 입니다. [색 구성표 목록](fields.md#theme-variants)을 참고하세요.
 3. **Review changes** — 이동 및 덮어쓰기 목록을 검토합니다. 초기화하면 Git 제외 규칙과 배포 대상이 바뀌고 `source.json`, 변경 기록 및 5개 언어의 README와 가이드 초안이 작성됩니다. 백업과 실행 취소를 지원하지 않으므로 필요한 내용은 먼저 저장하세요.
 4. **Apply changes** — Unity에서 새 패키지를 등록하고 컴파일을 마칠 때까지 기다립니다. **Finish and remove Package Maker** 를 누르면 로컬 변경 사항을 포함한 도구 폴더 전체가 영구 삭제됩니다. 유지하려면 적용 전에 **Remove Package Maker after setup** 을 끄거나 결과 창을 닫으세요.
 

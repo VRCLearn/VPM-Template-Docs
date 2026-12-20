@@ -125,7 +125,7 @@ VPM 建置工具接受以下 9 個 `theme.variant` 值。
 
 `tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
 
-Package Maker 1.0.0 預設寫入 `tonal-spot`，選擇 Vibrant 時寫入 `vibrant`。若要使用其他方案，可修改 `source.json` 的 `theme` 物件。下例在網站套用 `expressive`，既有的 README 按鈕 SVG 不會自動更新。
+Package Maker 會將所選方案寫入 `theme.variant`，並用同一方案產生 README 按鈕。預設值為 `tonal-spot`。下例選擇 **Expressive**。之後單獨修改 `source.json` 只會改變網站配色，既有的按鈕 SVG 不會自動更新。
 
 ```json
 {
