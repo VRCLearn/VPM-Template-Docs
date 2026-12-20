@@ -117,6 +117,25 @@ Unity에서 `.unitypackage` 파일을 수동으로 가져올 때 기본 경로�
 | `theme.color` | 문자열 | 테마 객체가 비어 있지 않으면 필수입니다. 6자리 16진수 색상(`#RRGGBB`)을 입력하세요. |
 | `theme.variant` | 문자열 | 기본값은 `tonal-spot`입니다. [디자인](listing.md#디자인)을 참고하세요. |
 
+<a id="theme-variants"></a>
+
+### 사이트 색 구성표
+
+VPM 빌더의 `theme.variant`에는 다음 9가지 값을 사용할 수 있습니다.
+
+`tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
+
+Package Maker 1.0.0은 기본적으로 `tonal-spot`을 기록하고 Vibrant를 선택하면 `vibrant`를 기록합니다. 다른 색 구성표를 사용하려면 `source.json`의 `theme`를 편집하세요. 아래 예시는 사이트에 `expressive`를 적용합니다. 기존 README 버튼 SVG는 변경되지 않습니다.
+
+```json
+{
+    "theme": {
+        "color": "#6CB6FF",
+        "variant": "expressive"
+    }
+}
+```
+
 ### 번역 적용
 
 | 위치 | 필드 | 적용 대상 |

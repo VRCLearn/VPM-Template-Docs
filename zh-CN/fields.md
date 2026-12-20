@@ -117,6 +117,25 @@
 | `theme.color` | 字符串 | 主题对象非空时必填。使用六位十六进制种子色（`#RRGGBB`）。 |
 | `theme.variant` | 字符串 | 配色方案，默认 `tonal-spot`。详见[网站外观](listing.md#外观)。 |
 
+<a id="theme-variants"></a>
+
+### 网站配色方案
+
+VPM 构建器接受以下 9 个 `theme.variant` 值。
+
+`tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
+
+Package Maker 1.0.0 默认写入 `tonal-spot`，选择 Vibrant 时写入 `vibrant`。要使用其他方案，可修改 `source.json` 的 `theme` 对象。下例为网站启用 `expressive`，已有的 README 按钮 SVG 不会自动更新。
+
+```json
+{
+    "theme": {
+        "color": "#6CB6FF",
+        "variant": "expressive"
+    }
+}
+```
+
 ### 翻译覆盖
 
 | 位置 | 字段 | 覆盖内容 |

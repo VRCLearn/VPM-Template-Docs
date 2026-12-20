@@ -13,8 +13,15 @@
 - **Convert assets** — 選擇已匯入的 `Assets/` 子資料夾。工具會連同 `.meta` 移動資源，並分離 Editor 與執行階段內容。已有 `.asmdef` 或 `.asmref` 時請關閉 **Generate asmdefs**。移動後檢查程式碼中的固定路徑與組件參照。
 
 1. 在範本副本中勾選 **Initialize repository**，填寫 `Alice/MyTool` 和主題色（例如 `#6CB6FF`）。若只想建立套件並保留現有儲存庫設定，請取消勾選。
-2. **Review changes** — 核對移動和取代清單。初始化會更新 Git 忽略規則及發佈目標，寫入 `source.json`，重新建立變更紀錄與五種語言的 README 和指南架構。請先儲存需要保留的內容。工具不會備份，操作無法復原。
-3. **Apply changes** — 等 Unity 註冊新套件並編譯成功。按下 **Finish and remove Package Maker** 會永久刪除整個內嵌工具資料夾，包括本機修改。若要保留工具，可在套用前取消勾選 **Remove Package Maker after setup**，或直接關閉結果視窗。
+2. Package Maker 1.0.0 的 **Theme scheme** 提供 **Tonal Spot**（調性點綴，預設）與 **Vibrant**（鮮豔）。初始化後，可編輯 `source.json` 的 `theme.variant`，從[網站支援的 9 種配色方案](fields.md#theme-variants)中任選一種。
+3. **Review changes** — 核對移動和取代清單。初始化會更新 Git 忽略規則及發佈目標，寫入 `source.json`，重新建立變更紀錄與五種語言的 README 和指南架構。請先儲存需要保留的內容。工具不會備份，操作無法復原。
+4. **Apply changes** — 等 Unity 註冊新套件並編譯成功。按下 **Finish and remove Package Maker** 會永久刪除整個內嵌工具資料夾，包括本機修改。若要保留工具，可在套用前取消勾選 **Remove Package Maker after setup**，或直接關閉結果視窗。
+
+### 檢查產生的 README
+
+五種語言的 README 都有版本徽章與三個按鈕。**VPM** 開啟套件網站，**UnityPackage** 開啟最新發行版本，**Git** 跳至 Unity 安裝說明與套件的 Git 網址。首次公開發佈後，請檢查徽章與下載連結。
+
+初始化時，工具會將淺色與深色模式的配色寫入 `docs/assets/buttons/<locale>/` 下的 SVG。請將這些檔案提交至 Git。移除工具後仍會保留這些檔案。日後變更 `source.json` 的主題時，如要讓按鈕與網站保持一致，請另外更新 SVG。
 
 ### 手動設定現有套件
 

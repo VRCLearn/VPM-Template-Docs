@@ -15,8 +15,15 @@ See the [package and catalog field reference](fields.md) for required values, VR
 - **Convert assets** — Select an imported folder under `Assets/`. The tool moves the folder and its `.meta` files, separating Editor content from runtime assets. Disable **Generate asmdefs** if the folder contains an `.asmdef` or `.asmref`. Check hardcoded paths and assembly references after the move.
 
 1. In your template copy, enable **Initialize repository**. Enter `Alice/MyTool` and a theme color such as `#6CB6FF`. Leave this option off to create only the package, without changing repository settings.
-2. **Review changes** — Check the proposed moves and replacements. Initialization updates Git rules and the release target, writes `source.json` and replaces the changelog, README and guide in the template with a new changelog and five sets of starter documents. Save any work you need first. There is no backup or Undo.
-3. **Apply changes** — Wait for Unity to register the new package and compile successfully. **Finish and remove Package Maker** permanently deletes the entire embedded tool folder, including local edits. To keep it, clear **Remove Package Maker after setup** before applying or close the result window.
+2. Under **Theme scheme**, Package Maker 1.0.0 offers **Tonal Spot** (default) and **Vibrant**. For any of the [nine site schemes](fields.md#theme-variants), edit `theme.variant` in `source.json` after initialization.
+3. **Review changes** — Check the proposed moves and replacements. Initialization updates Git rules and the release target, writes `source.json` and replaces the changelog, README and guide in the template with a new changelog and five sets of starter documents. Save any work you need first. There is no backup or Undo.
+4. **Apply changes** — Wait for Unity to register the new package and compile successfully. **Finish and remove Package Maker** permanently deletes the entire embedded tool folder, including local edits. To keep it, clear **Remove Package Maker after setup** before applying or close the result window.
+
+### Check the generated README files
+
+Each of the five READMEs includes a version badge and three buttons. **VPM** opens the package site, **UnityPackage** opens the latest release, and **Git** jumps to the Unity installation instructions and the Git URL for your package. Check the badge and download link after the first public release.
+
+Package Maker writes light and dark button colors to `docs/assets/buttons/<locale>/` during initialization. Keep these SVGs in Git. Removing the tool leaves them in place. If you change `source.json` later, update the SVGs separately to match the site.
 
 ### Manual setup for an existing package
 

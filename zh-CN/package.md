@@ -13,8 +13,15 @@
 - **Convert assets** — 选择已导入的 `Assets/` 子目录。工具会连同 `.meta` 移动资源，并分离 Editor 和运行时内容。已有 `.asmdef` 或 `.asmref` 时请关闭 **Generate asmdefs**。移动后检查硬编码路径和程序集引用。
 
 1. 在模板副本中勾选 **Initialize repository**，填写 `Alice/MyTool` 和主题色（如 `#6CB6FF`）。只想生成包、保留现有仓库配置时请取消勾选。
-2. **Review changes** — 核对移动和替换清单。初始化会更新 Git 忽略规则和发布目标，写入 `source.json`，重建更新日志及五语 README 和指南骨架。请先保存需要保留的内容。工具不创建备份，操作无法撤销。
-3. **Apply changes** — 等待 Unity 注册新包并编译通过。点击 **Finish and remove Package Maker** 会永久删除整个内嵌工具目录，包括本地修改。要保留工具，可在应用前取消勾选 **Remove Package Maker after setup**，或直接关闭结果窗口。
+2. Package Maker 1.0.0 的 **Theme scheme** 提供 **Tonal Spot**（调性点缀，默认）和 **Vibrant**（鲜艳）。初始化后，可编辑 `source.json` 的 `theme.variant`，从[网站支持的 9 种配色方案](fields.md#theme-variants)中任选一种。
+3. **Review changes** — 核对移动和替换清单。初始化会更新 Git 忽略规则和发布目标，写入 `source.json`，重建更新日志及五语 README 和指南骨架。请先保存需要保留的内容。工具不创建备份，操作无法撤销。
+4. **Apply changes** — 等待 Unity 注册新包并编译通过。点击 **Finish and remove Package Maker** 会永久删除整个内嵌工具目录，包括本地修改。要保留工具，可在应用前取消勾选 **Remove Package Maker after setup**，或直接关闭结果窗口。
+
+### 检查生成的 README
+
+五语 README 都包含版本徽章和三个按钮。**VPM** 打开软件包网站，**UnityPackage** 打开最新发行版，**Git** 跳转到 Unity 安装说明和当前包的 Git 地址。首次公开发布后，请检查徽章和下载链接。
+
+初始化时，工具将亮暗两套配色写入 `docs/assets/buttons/<locale>/` 下的 SVG。请将这些文件提交到 Git。移除工具后它们仍会保留。以后修改 `source.json` 的主题时，若要让按钮与网站保持一致，需单独更新 SVG。
 
 ### 手动配置已有软件包
 

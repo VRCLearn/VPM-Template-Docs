@@ -131,6 +131,25 @@ All of these settings are optional. For a header button, include this object in 
 
 Use paths relative to `source.json`, such as `website/banner.png`, or HTTP(S) image URLs. The default image serves both modes when the dark image is omitted.
 
+<a id="theme-variants"></a>
+
+### Website color schemes
+
+The VPM builder accepts nine values for `theme.variant`.
+
+`tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
+
+Package Maker 1.0.0 writes `tonal-spot` by default or `vibrant` when selected. To use another scheme, edit the `theme` object in `source.json`. For example, this setting applies `expressive` to the site. It leaves existing README button SVGs unchanged.
+
+```json
+{
+    "theme": {
+        "color": "#6CB6FF",
+        "variant": "expressive"
+    }
+}
+```
+
 ## Translations
 
 The site uses the matching locale's value for each translated field. Omit a field to keep its original text. Delete the entire `localizations` object if you have no translations. Changing only the top-level name can leave **every translated language** showing the template name, including English.

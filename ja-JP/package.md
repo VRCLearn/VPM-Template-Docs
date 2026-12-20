@@ -13,8 +13,15 @@
 - **Convert assets** — インポート済みの `Assets/` 配下のフォルダーを選びます。ツールは `.meta` と一緒にアセットを移動し、Editor 用とランタイム用に分けます。`.asmdef` や `.asmref` がある場合は **Generate asmdefs** をオフにします。移動後に固定パスとアセンブリ参照を確認してください。
 
 1. テンプレートのコピーで **Initialize repository** を有効にし、`Alice/MyTool` とテーマカラー（例 `#6CB6FF`）を入力します。リポジトリ設定を変えずパッケージだけを作る場合はオフにします。
-2. **Review changes** — 移動と上書きの一覧を確認します。初期化すると Git の除外設定と公開対象が変わり、`source.json`、変更履歴、5 言語の README とガイドのひな形が書き込まれます。バックアップも取り消し機能もないため、必要な内容は先に保存してください。
-3. **Apply changes** — Unity が新しいパッケージを登録し、コンパイルが成功するまで待ちます。**Finish and remove Package Maker** を押すと、ローカルの変更も含めツールのフォルダー全体が削除されます。残す場合は適用前に **Remove Package Maker after setup** をオフにするか、結果画面を閉じます。
+2. Package Maker 1.0.0 の **Theme scheme** では **Tonal Spot**（既定）または **Vibrant** を選べます。初期化後に `source.json` の `theme.variant` を編集すると、[サイト用の全 9 種類の配色](fields.md#theme-variants)から選べます。
+3. **Review changes** — 移動と上書きの一覧を確認します。初期化すると Git の除外設定と公開対象が変わり、`source.json`、変更履歴、5 言語の README とガイドのひな形が書き込まれます。バックアップも取り消し機能もないため、必要な内容は先に保存してください。
+4. **Apply changes** — Unity が新しいパッケージを登録し、コンパイルが成功するまで待ちます。**Finish and remove Package Maker** を押すと、ローカルの変更も含めツールのフォルダー全体が削除されます。残す場合は適用前に **Remove Package Maker after setup** をオフにするか、結果画面を閉じます。
+
+### 生成された README の確認
+
+5 言語の README にはバージョンバッジと 3 つのボタンが付きます。**VPM** は配布サイト、**UnityPackage** は最新のリリース、**Git** は Unity でのインストール手順とパッケージの Git URL に移動します。初回リリースの公開後にバッジとダウンロードリンクを確認してください。
+
+初期化時にライト・ダーク両対応のボタン SVG が `docs/assets/buttons/<locale>/` に生成されます。Git に追加してください。ツールを削除しても SVG は残ります。後から `source.json` の配色を変更した場合は、サイトに合わせて SVG も別途更新してください。
 
 ### 既存パッケージを手動で設定する
 

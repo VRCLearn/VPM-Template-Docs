@@ -117,6 +117,25 @@ Unity で `.unitypackage` を手動インポートする場合の既定のパス
 | `theme.color` | 文字列 | 空でないテーマでは必須です。6 桁の 16 進数（`#RRGGBB`）で指定します。 |
 | `theme.variant` | 文字列 | 既定は `tonal-spot`。[外観](listing.md#外観)を参照してください。 |
 
+<a id="theme-variants"></a>
+
+### サイトの配色
+
+VPM ビルダーの `theme.variant` には次の 9 種類を指定できます。
+
+`tonal-spot`, `fidelity`, `monochrome`, `neutral`, `vibrant`, `expressive`, `content`, `rainbow`, `fruit-salad`
+
+Package Maker 1.0.0 は既定で `tonal-spot`、Vibrant を選ぶと `vibrant` を書き込みます。他の配色を使うには `source.json` の `theme` を編集します。次の例ではサイトに `expressive` を適用します。既存の README のボタン SVG は変わりません。
+
+```json
+{
+    "theme": {
+        "color": "#6CB6FF",
+        "variant": "expressive"
+    }
+}
+```
+
 ### 翻訳の優先順位
 
 | 場所 | フィールド | 上書きする内容 |
