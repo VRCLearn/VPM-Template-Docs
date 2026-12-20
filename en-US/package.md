@@ -14,12 +14,18 @@ See the [package and catalog field reference](fields.md) for required values, VR
 Package Maker uses your system language by default. To switch languages, use the menu in the upper-right corner of the window. Package Maker remembers your choice.
 
 - **Create package** — Start a new package with Editor, Runtime or both. Enable **Generate asmdefs** to create assembly definitions.
-- **Convert assets** — Select an imported folder under `Assets/`. The tool moves the folder and its `.meta` files, separating Editor content from runtime assets. Disable **Generate asmdefs** if the folder contains an `.asmdef` or `.asmref`. Check hardcoded paths and assembly references after the move.
+- **Convert assets** — Select an imported folder under `Assets/`. The tool moves the folder and its `.meta` files, separating Editor content from runtime assets. Disable **Generate asmdefs** if the folder contains an `.asmdef` or `.asmref`. If the folder contains C# scripts, wait for Unity to finish recompiling after the move. Check hardcoded paths and assembly references.
 
 1. In your template copy, enable **Initialize repository**. Enter `Alice/MyTool` and a theme color such as `#6CB6FF`. Leave this option off to create only the package, without changing repository settings.
 2. Choose one of nine schemes under **Theme scheme**. The default is **Tonal Spot**. See [all nine website schemes](fields.md#theme-variants).
 3. **Review changes** — Check the proposed moves and replacements. Initialization updates Git rules and the release target, writes `source.json` and replaces the changelog, README and guide in the template with a new changelog and five sets of starter documents. Save any work you need first. There is no backup or Undo.
-4. **Apply changes** — Wait for Unity to register the new package and compile successfully. **Finish and remove Package Maker** permanently deletes the entire embedded tool folder, including local edits. To keep it, clear **Remove Package Maker after setup** before applying or close the result window.
+
+    With repository initialization enabled, review the proposed changes to `ProjectSettings/ProjectSettings.asset`. Package Maker updates only fields that still have their template defaults.
+
+    - The author and display name become the company and product names, respectively.
+    - The Windows package name uses up to the first 50 characters of the package ID with `_` replaced by `-`. The Windows description uses the package description or, if blank, the display name.
+
+4. **Apply changes** — Wait for Unity to register the new package and compile successfully. Choose **Finish and remove Package Maker** to start removal. Once Unity finishes recompiling, Package Maker permanently deletes the entire embedded tool folder, including local edits. To keep it, clear **Remove Package Maker after setup** before applying or close the result window.
 
 ### Check the generated README files
 
