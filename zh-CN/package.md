@@ -9,13 +9,15 @@
 
 ### Package Maker
 
-- **Create package** — 新建包时可选择 Editor、Runtime 或两者。勾选 **Generate asmdefs** 可生成程序集定义。
-- **Convert assets** — 选择已导入的 `Assets/` 子目录。工具会连同 `.meta` 移动资源，并分离 Editor 和运行时内容。已有 `.asmdef` 或 `.asmref` 时请关闭 **Generate asmdefs**。移动后检查硬编码路径和程序集引用。
+Package Maker 默认跟随系统语言。你可以在窗口右上角的菜单中切换语言，下次打开时会沿用你的选择。
 
-1. 在模板副本中勾选 **Initialize repository**，填写 `Alice/MyTool` 和主题色（如 `#6CB6FF`）。只想生成包、保留现有仓库配置时请取消勾选。
-2. 在 **Theme scheme** 中选择配色方案，共 9 种，默认使用 **Tonal Spot**（调性点缀）。参见[完整方案列表](fields.md#theme-variants)。
-3. **Review changes** — 核对移动和替换清单。初始化会更新 Git 忽略规则和发布目标，写入 `source.json`，重建更新日志及五语 README 和指南骨架。请先保存需要保留的内容。工具不创建备份，操作无法撤销。
-4. **Apply changes** — 等待 Unity 注册新包并编译通过。点击 **Finish and remove Package Maker** 会永久删除整个内嵌工具目录，包括本地修改。要保留工具，可在应用前取消勾选 **Remove Package Maker after setup**，或直接关闭结果窗口。
+- **创建软件包** — 可选择 Editor、Runtime 或两者。如需独立程序集，请勾选 **生成程序集定义**。
+- **转换资源** — 选择已导入的 `Assets/` 子目录。工具会连同 `.meta` 移动资源，并分离 Editor 和运行时内容。已有 `.asmdef` 或 `.asmref` 时请关闭 **生成程序集定义**。移动后检查硬编码路径和程序集引用。
+
+1. 在模板副本中勾选 **初始化仓库**，填写 `Alice/MyTool` 和主题色（如 `#6CB6FF`）。只想生成包、保留现有仓库配置时请取消勾选。
+2. 在 **配色方案** 中选择 9 种方案之一，默认使用 **Tonal Spot**（调性点缀）。参见[完整方案列表](fields.md#theme-variants)。
+3. **检查变更** — 核对移动和替换清单。初始化会更新 Git 忽略规则和发布目标，写入 `source.json`，重建更新日志及五语 README 和指南骨架。请先保存需要保留的内容。工具不创建备份，操作无法撤销。
+4. **应用变更** — 等待 Unity 注册新包并编译通过。点击 **完成并移除 Package Maker** 会永久删除整个内嵌工具目录，包括本地修改。要保留工具，可在应用前取消勾选 **设置完成后移除 Package Maker**，或直接关闭结果窗口。
 
 ### 检查生成的 README
 

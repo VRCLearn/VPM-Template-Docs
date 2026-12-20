@@ -11,6 +11,8 @@ See the [package and catalog field reference](fields.md) for required values, VR
 
 ### Package Maker
 
+Package Maker uses your system language by default. To switch languages, use the menu in the upper-right corner of the window. Package Maker remembers your choice.
+
 - **Create package** — Start a new package with Editor, Runtime or both. Enable **Generate asmdefs** to create assembly definitions.
 - **Convert assets** — Select an imported folder under `Assets/`. The tool moves the folder and its `.meta` files, separating Editor content from runtime assets. Disable **Generate asmdefs** if the folder contains an `.asmdef` or `.asmref`. Check hardcoded paths and assembly references after the move.
 
