@@ -12,7 +12,7 @@ Use this reference with the [package guide](package.md) or the [listing guide](l
 
 ## package.json
 
-The default release workflow finds one embedded package under `Packages/`. Keep its directory name equal to `name`. Here is a minimal manifest for the package guide.
+The package template selects its embedded package with the `package` input in the [release workflow](workflows.md). Keep its directory name equal to `name`. Here is a minimal manifest for the package guide.
 
 ```json
 {

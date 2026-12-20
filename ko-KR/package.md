@@ -11,7 +11,13 @@
 5. 예제 스크립트, 어셈블리, 네임스페이스를 교체합니다. 새 에셋은 Unity에서 새 GUID를 생성하고 `.meta`도 커밋합니다. 기존 패키지를 이전할 때는 원래 GUID를 유지합니다.
 6. 다시 열어 Console, 어셈블리, `Packages/packages-lock.json`을 확인합니다. README, 라이선스, `CHANGELOG.md`를 수정하고 기본 브랜치에 커밋합니다.
 
-임베디드 패키지가 여러 개라면 [워크플로](workflows.md)의 `package` 입력으로 대상을 지정합니다.
+패키지 이름을 변경하면 `Packages/.gitignore`와 `.github/workflows/release-package.yml`의 `package` 입력에 있는 `com.vrclearn.example`도 바꾸세요. 전자는 Git에 포함할 소스를, 후자는 배포할 패키지를 지정합니다.
+
+`package`를 생략하면 `Packages/` 아래에 후보가 하나만 있어야 합니다. Git 저장소에서는 무시 규칙에 해당하는 미추적 의존성 패키지를 제외합니다. [워크플로 입력](workflows.md)을 참고하세요.
+
+## 개발 프로젝트의 VPM 의존성
+
+개발 프로젝트의 의존성과 고정 버전을 공유하려면 `Packages/vpm-manifest.json`을 커밋하세요. 다운로드한 패키지 폴더는 Git에 포함하지 마세요. 사용자에게 필요한 의존성은 배포할 패키지의 `package.json`에 있는 `vpmDependencies`에 선언하세요.
 
 ## 사이트 설정
 

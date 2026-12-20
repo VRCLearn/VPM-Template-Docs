@@ -11,7 +11,13 @@
 5. 用自己的指令碼、組件和命名空間取代範例。新專案應由 Unity 為新資源產生獨立的 GUID，提交對應的 `.meta` 檔案。遷入已有套件時保留原資源 GUID。
 6. 重新打開專案，檢查 Console、組件和 `Packages/packages-lock.json`。更新 README、授權條款檔案及 `CHANGELOG.md`，將變更提交到預設分支。
 
-預設工作流程自動尋找一個內嵌套件。有多個套件時透過[工作流程參數](workflows.md)指定 `package`。
+重新命名套件時，請一併替換 `Packages/.gitignore` 與 `.github/workflows/release-package.yml` 的 `package` 參數中的 `com.vrclearn.example`。前者讓 Git 納入套件原始碼，後者指定要發布的套件。
+
+省略 `package` 參數時，`Packages/` 下必須剛好有一個候選套件。在 Git 儲存庫中，建置工具會排除已忽略且未追蹤的相依套件。詳見[工作流程參數](workflows.md)。
+
+## 開發專案的 VPM 相依套件
+
+提交 `Packages/vpm-manifest.json`，讓協作者取得開發專案的相依套件清單和鎖定版本。下載的套件目錄無須提交。使用者安裝套件時需要的相依套件，請在套件內 `package.json` 的 `vpmDependencies` 中宣告。
 
 ## 設定網站
 

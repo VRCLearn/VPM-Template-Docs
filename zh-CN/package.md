@@ -11,7 +11,13 @@
 5. 用自己的脚本、程序集和命名空间替换示例。新项目应由 Unity 为新资源生成独立的 GUID，提交对应的 `.meta` 文件。迁入已有软件包时保留原资源 GUID。
 6. 重新打开项目，检查 Console、程序集和 `Packages/packages-lock.json`。更新 README、许可证文件及 `CHANGELOG.md`，将更改提交到默认分支。
 
-默认工作流自动寻找一个内嵌包。有多个包时通过[工作流参数](workflows.md)指定 `package`。
+重命名软件包时，请同时替换 `Packages/.gitignore` 和 `.github/workflows/release-package.yml` 的 `package` 参数中的 `com.vrclearn.example`。前者让 Git 收录包源码，后者指定要发布的包。
+
+省略 `package` 参数时，`Packages/` 下必须恰好有一个候选包。在 Git 仓库中，构建器会排除被忽略且未跟踪的依赖。详见[工作流参数](workflows.md)。
+
+## 开发工程的 VPM 依赖
+
+提交 `Packages/vpm-manifest.json`，让协作者获得开发工程的依赖和锁定版本。下载的包目录无需提交。用户安装软件包时需要的依赖，请在包内 `package.json` 的 `vpmDependencies` 中声明。
 
 ## 配置网站
 

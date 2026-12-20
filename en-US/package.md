@@ -13,11 +13,17 @@ See the [package and catalog field reference](fields.md) for required values, VR
 5. Replace the sample editor assembly and script with your own assets, assembly name and namespace. New projects should use fresh Unity asset GUIDs to avoid colliding with other copies of the template. Create your new assets in Unity and commit their generated `.meta` files. Preserve existing GUIDs if bringing an existing package.
 6. Reopen the project and commit your work, including the updated package lock. Update the README links and the license files that accompany your package. Replace the sample changelog entry with your actual release notes.
 
-The default workflow finds one embedded package under `Packages/`. With several embedded packages, set the `package` input in the release workflow to the relative path you want to publish.
+When you rename the package, replace `com.vrclearn.example` in `Packages/.gitignore` and in the `package` input of `.github/workflows/release-package.yml`. The first rule keeps your sources under version control. The second selects the package to publish.
+
+Without an explicit `package` path, the builder requires exactly one candidate under `Packages/`. In a Git checkout it skips ignored, untracked dependencies. See [workflow inputs](workflows.md).
 
 For package releases without a website, omit the root `source.json` and skip Pages setup. The site workflow reports a skip and leaves any previously deployed site online.
 
 For a website, edit the root `source.json` before publishing. Set a unique catalog ID, its name, author, description and public index URL. Replace the example repository in `githubRepos` with your own, such as `["Alice/MyTool"]`. Update or remove the sample catalog translations and artwork. Set [`infoLink.url` and `infoLink.text`](fields.md#website-and-links) to point the header button to your project, or remove the entire `infoLink` object. Changing `githubRepos` leaves this button unchanged. Every catalog uses this file, even when it lists just one package. When your repository is the only source, until the first public release, the workflow checks the configuration and skips deployment. The first release triggers another build.
+
+## VPM project dependencies
+
+Commit `Packages/vpm-manifest.json` to share the development project’s dependencies and locked versions. Leave downloaded package directories out of Git. Declare what users need in `vpmDependencies` in your package’s `package.json`.
 
 ## 2. Preview the downloadable files
 

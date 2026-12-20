@@ -11,7 +11,13 @@
 5. スクリプト、アセンブリ、名前空間を自分のものに置き換えます。新しいアセットは Unity で GUID を生成し、`.meta` もコミットします。既存のパッケージを移行する場合は元の GUID を維持します。
 6. 再度開いて Console、アセンブリ、`Packages/packages-lock.json` を確認します。README、ライセンス、`CHANGELOG.md` を更新し、既定のブランチにコミットします。
 
-埋め込みパッケージが複数ある場合は[ワークフロー](workflows.md)の `package` で対象を指定します。
+パッケージ名を変えたら、`Packages/.gitignore` と `.github/workflows/release-package.yml` の `package` にある `com.vrclearn.example` も置き換えます。前者は Git に含めるソース、後者は公開するパッケージを指定します。
+
+`package` を省略する場合、`Packages/` 内の候補は 1 つに限ります。Git リポジトリでは無視対象の未追跡の依存パッケージを除外します。[ワークフロー](workflows.md)も参照してください。
+
+## 開発プロジェクトの VPM 依存関係
+
+開発用の依存関係と固定バージョンを共有するには `Packages/vpm-manifest.json` をコミットします。ダウンロードしたパッケージのフォルダーは Git に含めません。利用者に必要な依存関係は、配布するパッケージの `package.json` の `vpmDependencies` に記載します。
 
 ## サイトの設定
 
