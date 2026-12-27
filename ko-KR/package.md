@@ -31,6 +31,16 @@
 
 초기화하면 라이트 모드와 다크 모드의 버튼 색상이 `docs/assets/buttons/<locale>/`의 SVG에 저장됩니다. SVG를 Git에 추가하세요. 도구를 제거해도 파일은 남습니다. 나중에 `source.json`에서 색상을 변경하면 사이트에 맞게 SVG도 별도로 수정하세요.
 
+### README 레이아웃과 이미지
+
+저장소를 초기화할 때 **README 레이아웃**을 선택하세요. 기본값인 **제목과 배너**는 배너 위에 패키지 이름을 표시합니다. 배너를 숨기려면 **제목만**, 이미지에 이름이 포함되어 있으면 **배너만**을 선택하세요.
+
+초기화 전에 원하는 이미지를 추가하세요. 공통 84px 아이콘은 `docs/assets/icon.svg` 또는 `docs/assets/icon.png`, 전체 너비 배너는 `docs/assets/banners/<locale>.svg` 또는 `docs/assets/banners/<locale>.png`에 저장하세요. 두 형식이 모두 있으면 SVG를 우선 사용합니다. 사용 예시는 `docs/assets/demos/<locale>/demo.svg`에 저장하세요. `<locale>` 자리에 `ko-KR` 같은 언어 코드를 넣으세요. 배너가 없는 언어에는 패키지 이름이 표시되며 아이콘과 사용 예시는 파일이 있을 때만 표시됩니다.
+
+영어 문서는 `README.md`, 나머지 4개 언어 문서는 `docs/README.<locale>.md`에 있습니다. 각 문서는 `docs/guide.<locale>.md`와 해당 가이드의 `#installation` 섹션으로 연결됩니다. 제목을 번역할 때도 설치 앵커를 유지하세요.
+
+Package Maker는 초기화할 때 이미지 파일을 확인합니다. 기존 저장소에서는 이미지 링크를 직접 수정하세요. 예를 들어 영어 README에서는 `docs/assets/banners/en-US.svg`, 한국어 README에서는 `assets/banners/ko-KR.svg`를 사용합니다. 이미지와 문서를 함께 커밋하고 기존 패키지 ID, Unity GUID, 릴리스 기록과 카탈로그 소스를 유지하세요.
+
 ### 기존 패키지 수동 설정
 
 초기화를 건너뛴 경우 도구와 별도로 `Packages/com.alice.mytool/`에 패키지를 두고 매니페스트의 `name`을 `com.alice.mytool`로 지정합니다. 기존 GUID는 유지하세요.

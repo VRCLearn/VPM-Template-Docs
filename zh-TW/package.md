@@ -31,6 +31,16 @@ Package Maker 預設使用系統語言。你可以在視窗右上角的選單中
 
 初始化時，工具會將淺色與深色模式的配色寫入 `docs/assets/buttons/<locale>/` 下的 SVG。請將這些檔案提交至 Git。移除工具後仍會保留這些檔案。日後變更 `source.json` 的主題時，如要讓按鈕與網站保持一致，請另外更新 SVG。
 
+### README 版面配置與圖片
+
+初始化儲存庫時，**README 版面配置**預設為**標題＋橫幅**，套件名稱顯示在橫幅上方。選擇**僅標題**可隱藏橫幅。若圖片已包含套件名稱，可選擇**僅橫幅**。
+
+初始化前可視需要加入圖片。共用的 84 像素圖示放在 `docs/assets/icon.svg` 或 `docs/assets/icon.png`，各語言的全寬橫幅放在 `docs/assets/banners/<locale>.svg` 或 `docs/assets/banners/<locale>.png`。兩種格式並存時優先使用 SVG。操作示範圖放在 `docs/assets/demos/<locale>/demo.svg`。請將 `<locale>` 換成 `zh-TW` 等語言代碼。缺少橫幅的語言會顯示套件名稱，缺少圖示或示範圖時則省略該圖片。
+
+英文首頁為 `README.md`，其餘四種語言使用 `docs/README.<locale>.md`。各首頁分別連到對應的 `docs/guide.<locale>.md` 及其中的 `#installation` 章節。翻譯章節標題時請保留安裝錨點。
+
+Package Maker 會在初始化時檢查圖片。現有儲存庫可直接編輯圖片連結。例如，英文首頁引用 `docs/assets/banners/en-US.svg`，繁體中文首頁引用 `assets/banners/zh-TW.svg`。請一併提交圖片與引用圖片的文件，並保留原有的套件 ID、Unity GUID、發行紀錄和目錄來源設定。
+
 ### 手動設定現有套件
 
 略過初始化時，將自己的套件放入 `Packages/com.alice.mytool/`，把套件資訊清單的 `name` 設為 `com.alice.mytool`。保留原有 GUID，工具與自己的套件分開存放。

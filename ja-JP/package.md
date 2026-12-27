@@ -31,6 +31,16 @@
 
 初期化時にライト・ダーク両対応のボタン SVG が `docs/assets/buttons/<locale>/` に生成されます。Git に追加してください。ツールを削除しても SVG は残ります。後から `source.json` の配色を変更した場合は、サイトに合わせて SVG も別途更新してください。
 
+### README レイアウトと画像
+
+リポジトリの初期化時に **README レイアウト** を選べます。既定の **タイトルとバナー** ではバナーの上にパッケージ名が表示されます。バナーを隠すには **タイトルのみ**、画像に名前が入っている場合は **バナーのみ** を選びます。
+
+初期化前に必要な画像を配置します。共通の 84 px アイコンは `docs/assets/icon.svg` または `docs/assets/icon.png`、全幅のバナーは `docs/assets/banners/<locale>.svg` または `docs/assets/banners/<locale>.png` に置きます。両方の形式がある場合は SVG が優先されます。使用例は `docs/assets/demos/<locale>/demo.svg` に置きます。`<locale>` は `ja-JP` などの言語コードに置き換えてください。バナーのない言語ではパッケージ名が表示され、アイコンと使用例は存在する場合のみ表示されます。
+
+英語版は `README.md`、ほかの 4 言語は `docs/README.<locale>.md` です。各ページから `docs/guide.<locale>.md` とその `#installation` セクションに移動できます。見出しを翻訳してもインストール用のアンカーは残してください。
+
+画像の有無は初期化時に確認されます。既存リポジトリでは画像リンクを直接編集します。例えば英語版 README では `docs/assets/banners/en-US.svg`、日本語版では `assets/banners/ja-JP.svg` を指定します。画像と参照元のページを一緒にコミットし、既存のパッケージ ID、Unity の GUID、リリース履歴、カタログの取得元を維持してください。
+
 ### 既存パッケージを手動で設定する
 
 初期化を省く場合はツールとは別に `Packages/com.alice.mytool/` を用意し、マニフェストの `name` を `com.alice.mytool` にします。既存の GUID は維持してください。

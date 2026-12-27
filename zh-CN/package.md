@@ -31,6 +31,16 @@ Package Maker 默认跟随系统语言。你可以在窗口右上角的菜单中
 
 初始化时，工具将亮暗两套配色写入 `docs/assets/buttons/<locale>/` 下的 SVG。请将这些文件提交到 Git。移除工具后它们仍会保留。以后修改 `source.json` 的主题时，若要让按钮与网站保持一致，需单独更新 SVG。
 
+### README 布局与图片
+
+初始化仓库时，**README 布局**默认为**标题＋横幅**，包名显示在横幅上方。选择**仅标题**可隐藏横幅。如果图片已包含包名，可选择**仅横幅**。
+
+初始化前可按需添加图片。共用的 84 像素图标放在 `docs/assets/icon.svg` 或 `docs/assets/icon.png`，各语言的通栏横幅放在 `docs/assets/banners/<locale>.svg` 或 `docs/assets/banners/<locale>.png`。两种格式同时存在时优先使用 SVG。操作演示图放在 `docs/assets/demos/<locale>/demo.svg`。将 `<locale>` 换成 `zh-CN` 等语言代码。缺少横幅的语言显示包名，缺少图标或演示图时省略对应图片。
+
+英文首页是 `README.md`，其余四种语言使用 `docs/README.<locale>.md`。各首页分别链接到对应的 `docs/guide.<locale>.md` 和其中的 `#installation` 章节。翻译章节标题时请保留安装锚点。
+
+Package Maker 在初始化时检查图片。已有仓库可以直接编辑图片链接。例如，英文首页引用 `docs/assets/banners/en-US.svg`，简体中文首页引用 `assets/banners/zh-CN.svg`。图片与引用它们的文档一起提交。保留已有的包 ID、Unity GUID、发布历史和目录来源配置。
+
 ### 手动配置已有软件包
 
 跳过初始化时，将自己的包放入 `Packages/com.alice.mytool/`，把包清单的 `name` 设为 `com.alice.mytool`。保留原有 GUID，工具目录与自己的包分开存放。

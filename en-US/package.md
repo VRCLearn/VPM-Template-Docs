@@ -33,6 +33,16 @@ Each of the five READMEs includes a version badge and three buttons. **VPM** ope
 
 Package Maker writes light and dark button colors to `docs/assets/buttons/<locale>/` during initialization. Keep these SVGs in Git. Removing the tool leaves them in place. If you change `source.json` later, update the SVGs separately to match the site.
 
+### README layout and artwork
+
+Under **Initialize repository**, **README layout** defaults to **Title and banner**, with the package name above the banner. Choose **Title only** to hide the banner or **Banner only** if the artwork includes the name.
+
+Add optional artwork before initialization. Use `docs/assets/icon.svg` or `docs/assets/icon.png` for the shared 84 px icon and `docs/assets/banners/<locale>.svg` or `docs/assets/banners/<locale>.png` for each full-width banner. SVG takes priority when both formats exist. Place usage demos in `docs/assets/demos/<locale>/demo.svg`. Replace `<locale>` with a language code such as `en-US`. Languages without a banner show the package name. Missing icons and demos are omitted.
+
+The English page is `README.md`. The other four pages use `docs/README.<locale>.md`. Each page links to `docs/guide.<locale>.md` and its `#installation` section. Keep the installation anchor when translating the heading.
+
+Package Maker checks for files during initialization. For an existing repository, edit the image links directly. For example, link to `docs/assets/banners/en-US.svg` from the English README and `assets/banners/ja-JP.svg` from the Japanese README. Commit the files with the pages that reference them. Keep your existing package ID, Unity GUIDs, release history and catalog sources.
+
 ### Manual setup for an existing package
 
 If you skipped initialization, put your package in `Packages/com.alice.mytool/` and set its manifest’s `name` to `com.alice.mytool`. Keep existing GUIDs. Create your own package separately from the tool.
